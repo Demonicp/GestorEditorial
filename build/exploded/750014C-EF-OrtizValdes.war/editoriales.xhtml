@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Buscar editoriales</title>
+    </h:head>
+    <h:body>
+
+        <f:loadBundle var="label" basename="labels" />
+
+        <h:form id="Feditorial">
+            <p:card title="#{label['xhtml.editoriales.label']}"> 
+
+                <h:panelGrid columns="3" >
+                    <p:outputLabel for="nit" value="Nit"/> 
+                    <h:panelGrid columns="2">
+                        <p:inputNumber id="nit" decimalPlaces="0" value="#{edctrl.editorial.nit}" emptyValue="" />
+                        <p:commandButton icon="pi pi-search" 
+                                         action="#{edctrl.buscarEditorialManejador()}" 
+                                         process="@this nit"
+                                         update="@form"/>
+                    </h:panelGrid>
+                    <p:message for="nit" />
+
+                    <p:outputLabel for="@next" value="Nombre" /> 
+                    <p:inputText id="nombre" value="#{edctrl.editorial.nombre}" required="true" />
+                    <p:message for="@previous" />
+
+                </h:panelGrid>
+
+                <f:facet name="footer"> 
+                    <p:commandButton value="Guardar"
+                                     icon="pi pi-save"
+                                     action="#{edctrl.manejadorGuardarEditorial()}"
+                                     update="Feditorial table"
+                                     process="@form mensajes"
+                                      />
+                    <p:spacer width="2" />
+                    <p:commandButton value="cancelar"
+                                     action="#{edctrl.manejadorCancelarEditorial()}"
+                                     update="@form mensajes"
+                                     icon="pi pi-times"
+                                      />
+                </f:facet>
+
+                <p:messages id="mensajes" globalOnly="true" />
+            </p:card>
+        </h:form>
+
+
+        <p:dataTable id="table" var="edi" value="#{edctrl.editoriales}" > 
+            <p:column headerText="Nit">
+                #{edi.nit}
+            </p:column>
+            <p:column headerText="Nombre">
+                #{edi.nombre}
+            </p:column>
+        </p:dataTable>
+
+    </h:body>
+</html>
